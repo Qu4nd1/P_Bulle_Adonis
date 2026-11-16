@@ -10,8 +10,9 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
+import TeachersController from '#controllers/teachers_controller'
 
-router.on('/').render('pages/home').as('home')
+router.get('/', [TeachersController, 'index']).as('home')
 
 router
   .group(() => {
