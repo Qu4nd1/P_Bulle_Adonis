@@ -21,7 +21,17 @@ export class SectionSchema extends BaseModel {
 }
 
 export class TeacherSchema extends BaseModel {
-  static $columns = ['createdAt', 'firstname', 'gender', 'id', 'lastname', 'nickname', 'origine', 'sectionId', 'updatedAt'] as const
+  static $columns = [
+    'createdAt',
+    'firstname',
+    'gender',
+    'id',
+    'lastname',
+    'nickname',
+    'origine',
+    'sectionId',
+    'updatedAt',
+  ] as const
   $columns = TeacherSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
