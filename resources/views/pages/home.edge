@@ -14,8 +14,8 @@
           <td>{{ teacher.lastname }} {{ teacher.firstname }}</td>
           <td>{{ teacher.nickname }}</td>
           <td class="containerOptions">
-            <a href="#">
-              <img height="20em" src="./img/edit.png" alt="edit" />
+            <a href="{{ urlFor('teacher.edit', { id: teacher.id }) }}">
+              <img height="20em" src="/img/edit.png" alt="edit" />
             </a>
             {{-- Ajout d'un formulaire pour la suppression d'un enseignant --}}
             <form

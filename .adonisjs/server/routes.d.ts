@@ -9,6 +9,8 @@ export type ScannedRoutes = {
     'teacher.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'teacher.create': { paramsTuple?: []; params?: {} }
     'teacher.store': { paramsTuple?: []; params?: {} }
+    'teacher.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'teacher.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
@@ -20,6 +22,7 @@ export type ScannedRoutes = {
     'home': { paramsTuple?: []; params?: {} }
     'teacher.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'teacher.create': { paramsTuple?: []; params?: {} }
+    'teacher.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
@@ -28,6 +31,7 @@ export type ScannedRoutes = {
     'home': { paramsTuple?: []; params?: {} }
     'teacher.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'teacher.create': { paramsTuple?: []; params?: {} }
+    'teacher.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'new_account.create': { paramsTuple?: []; params?: {} }
     'session.create': { paramsTuple?: []; params?: {} }
     'dashboard': { paramsTuple?: []; params?: {} }
@@ -40,6 +44,9 @@ export type ScannedRoutes = {
     'new_account.store': { paramsTuple?: []; params?: {} }
     'session.store': { paramsTuple?: []; params?: {} }
     'session.destroy': { paramsTuple?: []; params?: {} }
+  }
+  PUT: {
+    'teacher.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

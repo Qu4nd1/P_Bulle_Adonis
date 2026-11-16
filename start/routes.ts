@@ -21,10 +21,16 @@ router.get('/teacher/:id/show', [TeachersController, 'show']).as('teacher.show')
 router.delete('/teacher/:id/destroy', [TeachersController, 'destroy']).as('teacher.destroy')
 
 // Route permettant d'afficher le formulaire permettant l'ajout d'un enseignant
-router.get('teacher/add', [TeachersController, 'create']).as('teacher.create')
+router.get('/teacher/add', [TeachersController, 'create']).as('teacher.create')
 
 // Route permettant l'ajout de l'ajout d'un enseignant
-router.post('teacher/add', [TeachersController, 'store']).as('teacher.store')
+router.post('/teacher/add', [TeachersController, 'store']).as('teacher.store')
+
+// Route permettant d'afficher le formulaire permettant la mise à jour d'un enseignant
+router.get('/teacher/:id/edit', [TeachersController, 'edit']).as('teacher.edit')
+
+// Route permettant la modifiation de l'enseignant
+router.put('/teacher/:id/update', [TeachersController, 'update']).as('teacher.update')
 
 router
   .group(() => {
