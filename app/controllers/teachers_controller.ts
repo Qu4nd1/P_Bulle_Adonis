@@ -1,5 +1,6 @@
 import Section from '#models/section'
 import Teacher from '#models/teacher'
+import TeacherPolicy from '#policies/teacher_policy'
 import { teacherValidator } from '#validators/teacher'
 import type { HttpContext } from '@adonisjs/core/http'
 import { dd } from '@adonisjs/core/services/dumper'
@@ -22,14 +23,18 @@ export default class TeachersController {
     return view.render('pages/home', { teachers })
   }
   /**
-   * Display form to create a new record
+   * Afficher le formulaire pour créer un nouvel enseignant
    */
-  async create({ view }: HttpContext) {
-    // Récuperation des sections triées par le nom
+  async create({ bouncer, view, session, response }: HttpContext) {
+    // Vérification de la policy (ou règle d'autorisation)
+    if (await bouncer.with(TeacherPolicy).denies('create')) {
+      session.flash('error', 'Vous devez avoir les droits admin pour accéder à cette page')
+      return response.redirect().toRoute('home')
+    }
+    // Récupération des sections triées par le nom
     const sections = await Section.query().orderBy('name', 'asc')
-
     // Appel de la vue
-    return view.render('pages/teachers/create.edge', { title: "Ajotu d'un enseignant", sections })
+    return view.render('pages/teachers/create', { title: "Ajout d'un enseignant", sections })
   }
 
   /**
@@ -73,7 +78,11 @@ export default class TeachersController {
   /**
    * Edit individual record
    */
-  async edit({ params, view }: HttpContext) {
+  async edit({ bouncer, session, params, view }: HttpContext) {
+    // Véridication de la policy (ou règle d'authorisation)
+    if (await bouncer.with(TeacherPolicy).denies('edit')) {
+      session.flash('error', 'Vous devez avoir les droits admin pour accéder à cette page')
+    }
     // Sélectionner l'enseignant dont on veut mettre à jour des informations
     const teacher = await Teacher.findOrFail(params.id)
 
@@ -125,7 +134,11 @@ export default class TeachersController {
   /**
    * Delete record
    */
-  async destroy({ params, session, response }: HttpContext) {
+  async destroy({ bouncer, params, session, response }: HttpContext) {
+    // Véridication de la policy (ou règle d'authorisation)
+    if (await bouncer.with(TeacherPolicy).denies('destroy')) {
+      session.flash('error', 'Vous devez avoir les droits admin pour accéder à cette page')
+    }
     // Sélectionne l'enseignant à supprimer
     const teacher = await Teacher.findOrFail(params.id)
 

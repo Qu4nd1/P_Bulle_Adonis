@@ -18,7 +18,9 @@
     </div>
   </div>
   <nav>
-    <a href="{{ urlFor('home') }}">Accueil</a>&nbsp;
-    <a href="{{ urlFor('teacher.create') }}">Ajouter un enseignant</a>
+    <a href="{{ urlFor('home') }}">Accueil</a>
+    @can('TeacherPolicy.create')
+      <a href="{{ urlFor('teacher.create') }}">Ajouter un enseignant</a>
+    @end
   </nav>
 </header>

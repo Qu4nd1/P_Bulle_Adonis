@@ -19,7 +19,15 @@ export default class AuthMiddleware {
       guards?: (keyof Authenticators)[]
     } = {}
   ) {
-    await ctx.auth.authenticateUsing(options.guards, { loginRoute: this.redirectTo })
+    try {
+      await ctx.auth.authenticateUsing(options.guards, { loginRoute: this.redirectTo })
+    } catch (error) {
+      if (error instanceof Error && 'code' in error && error.code === 'E_UNAUTHORIZED_ACCESS') {
+        ctx.session.flash('error', 'Vous devez être authentifié pour accéder à cette page')
+        return ctx.response.redirect().toRoute('session.create')
+      }
+      throw error
+    }
     return next()
   }
 }

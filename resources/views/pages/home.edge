@@ -14,27 +14,33 @@
           <td>{{ teacher.lastname }} {{ teacher.firstname }}</td>
           <td>{{ teacher.nickname }}</td>
           <td class="containerOptions">
-            <a href="{{ urlFor('teacher.edit', { id: teacher.id }) }}">
-              <img height="20em" src="/img/edit.png" alt="edit" />
-            </a>
-            {{-- Ajout d'un formulaire pour la suppression d'un enseignant --}}
-            <form
-              action="{{ urlFor('teacher.destroy', { id: teacher.id }) }}?_method=DELETE"
-              method="POST"
-              style="display: inline"
-            >
-              {{ csrfField() }}
-              <button
-                type="submit"
-                style="background: none; border: none; padding: 0; cursor:
-                  pointer;"
+            @can('TeacherPolicy.edit', teacher)
+              <a href="{{ urlFor('teacher.edit', { id: teacher.id }) }}">
+                <img height="20em" src="/img/edit.png" alt="edit" />
+              </a>
+            @end
+            @can('TeacherPolicy.destroy', teacher)
+              <form
+                action="{{ urlFor('teacher.destroy', { id: teacher.id }) }}?
+                  _method=DELETE"
+                method="POST"
+                style="display: inline"
               >
-                <img height="20em" src="/img/delete.png" alt="delete" />
-              </button>
-            </form>
-            <a href="{{ urlFor('teacher.show', { id: teacher.id }) }}">
-              <img height="20em" src="/img/detail.png" alt="detail" />
-            </a>
+                {{ csrfField() }}
+                <button
+                  type="submit"
+                  style="background: none; border: none; padding: 0;
+                    cursor: pointer;"
+                >
+                  <img height="20em" src="/img/delete.png" alt="delete" />
+                </button>
+              </form>
+            @end
+            @if(auth.isAuthenticated)
+              <a href="{{ urlFor('teacher.show', { id: teacher.id }) }}">
+                <img height="20em" src="/img/detail.png" alt="detail" />
+              </a>
+            @end
           </td>
         </tr>
       @end

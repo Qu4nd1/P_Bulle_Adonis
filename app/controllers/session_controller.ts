@@ -1,7 +1,7 @@
 import User from '#models/user'
 import { loginValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
-import { dd } from '@adonisjs/core/services/dumper'
+//import { dd } from '@adonisjs/core/services/dumper'
 
 /**
  * SessionController handles user authentication and session management.
