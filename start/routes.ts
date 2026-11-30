@@ -12,26 +12,6 @@ import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import TeachersController from '#controllers/teachers_controller'
 
-router.get('/', [TeachersController, 'index']).as('home')
-
-// Route permettant de voir les détails d'un enseignant
-router.get('/teacher/:id/show', [TeachersController, 'show']).as('teacher.show')
-
-// Route permettant de supprimer un enseignant
-router.delete('/teacher/:id/destroy', [TeachersController, 'destroy']).as('teacher.destroy')
-
-// Route permettant d'afficher le formulaire permettant l'ajout d'un enseignant
-router.get('/teacher/add', [TeachersController, 'create']).as('teacher.create')
-
-// Route permettant l'ajout de l'ajout d'un enseignant
-router.post('/teacher/add', [TeachersController, 'store']).as('teacher.store')
-
-// Route permettant d'afficher le formulaire permettant la mise à jour d'un enseignant
-router.get('/teacher/:id/edit', [TeachersController, 'edit']).as('teacher.edit')
-
-// Route permettant la modifiation de l'enseignant
-router.put('/teacher/:id/update', [TeachersController, 'update']).as('teacher.update')
-
 router
   .group(() => {
     router.get('signup', [controllers.NewAccount, 'create'])
@@ -44,6 +24,19 @@ router
 
 router
   .group(() => {
+    router.get('/', [TeachersController, 'index']).as('home')
+    // Route permettant de voir les détails d'un enseignant
+    router.get('/teacher/:id/show', [TeachersController, 'show']).as('teacher.show')
+    // Route permettant de supprimer un enseignant
+    router.delete('/teacher/:id/destroy', [TeachersController, 'destroy']).as('teacher.destroy')
+    // Route permettant d'afficher le formulaire permettant l'ajout d'un enseignant
+    router.get('/teacher/add', [TeachersController, 'create']).as('teacher.create')
+    // Route permettant l'ajout de l'ajout d'un enseignant
+    router.post('/teacher/add', [TeachersController, 'store']).as('teacher.store')
+    // Route permettant d'afficher le formulaire permettant la mise à jour d'un enseignant
+    router.get('/teacher/:id/edit', [TeachersController, 'edit']).as('teacher.edit')
+    // Route permettant la modifiation de l'enseignant
+    router.put('/teacher/:id/update', [TeachersController, 'update']).as('teacher.update')
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
     router.post('logout', [controllers.Session, 'destroy'])
   })
