@@ -21,8 +21,7 @@
             @end
             @can('TeacherPolicy.destroy', teacher)
               <form
-                action="{{ urlFor('teacher.destroy', { id: teacher.id }) }}?
-                  _method=DELETE"
+                action="{{ urlFor('teacher.destroy', { id: teacher.id }) }}?_method=DELETE"
                 method="POST"
                 style="display: inline"
               >
