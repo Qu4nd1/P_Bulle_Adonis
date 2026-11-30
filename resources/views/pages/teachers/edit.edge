@@ -4,51 +4,31 @@
   <form action="{{ urlFor('teacher.update', { id: teacher.id }) }}?_method=PUT" method="POST">
     {{ csrfField() }}
     {{-- Bloc Genre (Radio) --}}
-    <label>
-      <input
-        type="radio"
-        name="gender"
-        value="man"
-        {{ old('gender') || teacher.gender === 'man' ? 'checked' : '' }}
-      />
-      
-      
-      
-      
-Homme
+    <label for="gender_man">Homme</label>
+    <input
+      id="gender_man"
+      type="radio"
+      name="gender"
+      value="man"
+      {{ old('gender') || teacher.gender === 'man' ? 'checked' : '' }}
+    />
 
-
-
-
-    </label>
-    <label>
-      <input
-        type="radio"
-        name="gender"
-        value="woman"
-        {{ old('gender') || teacher.gender === 'woman' ? 'checked' : '' }}
-      />
-      
-      
-      
-      
-Femme
-
-
-
-
-    </label>
-    <label>
-      <input
-        type="radio"
-        name="gender"
-        value="other"
-        {{ old('gender') || teacher.gender === 'other' ? 'checked' : '' }}
-      />
-      
-      Autre
-
-    </label>
+    <label for="gender_woman">Femme</label>
+    <input
+      id="gender_woman"
+      type="radio"
+      name="gender"
+      value="woman"
+      {{ old('gender') || teacher.gender === 'woman' ? 'checked' : '' }}
+    />
+    <label for="gender_other">Autre</label>
+    <input
+      id="gender_other"
+      type="radio"
+      name="gender"
+      value="other"
+      {{ old('gender') || teacher.gender === 'other' ? 'checked' : '' }}
+    />
     @inputError('gender')
       <p class="text-danger">{{ $messages.join(', ') }}</p>
     @end

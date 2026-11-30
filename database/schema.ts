@@ -21,17 +21,7 @@ export class SectionSchema extends BaseModel {
 }
 
 export class TeacherSchema extends BaseModel {
-  static $columns = [
-    'createdAt',
-    'firstname',
-    'gender',
-    'id',
-    'lastname',
-    'nickname',
-    'origine',
-    'sectionId',
-    'updatedAt',
-  ] as const
+  static $columns = ['createdAt', 'firstname', 'gender', 'id', 'lastname', 'nickname', 'origine', 'sectionId', 'updatedAt'] as const
   $columns = TeacherSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime | null
@@ -54,7 +44,7 @@ export class TeacherSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['createdAt', 'email', 'fullName', 'id', 'password', 'updatedAt'] as const
+  static $columns = ['createdAt', 'email', 'fullName', 'id', 'isAdmin', 'password', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -64,6 +54,8 @@ export class UserSchema extends BaseModel {
   declare fullName: string | null
   @column({ isPrimary: true })
   declare id: number
+  @column()
+  declare isAdmin: boolean
   @column({ serializeAs: null })
   declare password: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
